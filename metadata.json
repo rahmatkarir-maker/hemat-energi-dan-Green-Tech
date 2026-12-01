@@ -1,0 +1,8 @@
+{
+  "name": "SuryaLoka — Kampanye Hemat Energi & Green Tech",
+  "description": "Platform edukasi hemat listrik, manfaat energi surya dan angin, katalog produk ramah lingkungan, kalkulator penghematan energi, serta konsultasi ahli instalasi panel surya.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
