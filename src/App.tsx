@@ -9,6 +9,7 @@ import {
   EnergyCalculator,
 } from './components/EnergyCalculator';
 import { SolarConsultation } from './components/SolarConsultation';
+import { ConsultationChatbot } from './components/ConsultationChatbot';
 import { Footer } from './components/Footer';
 import type { EcoProduct } from './data/campaignData';
 
@@ -29,6 +30,7 @@ export default function App() {
   const [appliedNotice, setAppliedNotice] = useState<string | null>(null);
   const [transferredSummary, setTransferredSummary] =
     useState<CalculatorSummary | null>(null);
+  const [chatOpen, setChatOpen] = useState(false);
 
   const handleApplyProductToCalculator = (product: EcoProduct) => {
     setCalculatorState((prev) => ({
@@ -77,9 +79,17 @@ export default function App() {
           onTransferToConsultation={handleTransferToConsultation}
           appliedNotice={appliedNotice}
         />
-        <SolarConsultation transferredSummary={transferredSummary} />
+        <SolarConsultation
+          transferredSummary={transferredSummary}
+          onOpenChat={() => setChatOpen(true)}
+        />
       </main>
       <Footer />
+      <ConsultationChatbot
+        isOpen={chatOpen}
+        onOpenChange={setChatOpen}
+        calculatorState={calculatorState}
+      />
     </div>
   );
 }

@@ -1,5 +1,5 @@
 import { FormEvent, useEffect, useState } from 'react';
-import { AlertCircle, CheckCircle2, Copy, Check } from 'lucide-react';
+import { AlertCircle, CheckCircle2, Copy, Check, MessageSquare } from 'lucide-react';
 import {
   CASE_STUDIES,
   PLN_TARIFFS,
@@ -10,6 +10,7 @@ import type { CalculatorSummary } from './EnergyCalculator';
 
 interface SolarConsultationProps {
   transferredSummary: CalculatorSummary | null;
+  onOpenChat: () => void;
 }
 
 interface ConsultationFormData {
@@ -48,7 +49,10 @@ function getTomorrowIsoDate(): string {
   return date.toISOString().split('T')[0];
 }
 
-export function SolarConsultation({ transferredSummary }: SolarConsultationProps) {
+export function SolarConsultation({
+  transferredSummary,
+  onOpenChat,
+}: SolarConsultationProps) {
   const [formData, setFormData] = useState<ConsultationFormData>({
     fullName: '',
     phone: '',
@@ -245,6 +249,24 @@ export function SolarConsultation({ transferredSummary }: SolarConsultationProps
                   dan performa komponen.
                 </p>
               </div>
+            </div>
+
+            <div className="mt-8 p-5 rounded-xl bg-[#EEF3F0] border border-[#DCE4E0]">
+              <p className="text-sm font-semibold text-[#0F1916]">
+                Ingin tanya jawab cepat sebelum menjadwalkan survei?
+              </p>
+              <p className="mt-1 text-xs sm:text-sm text-[#4A5D56] leading-relaxed">
+                Tanyakan kecocokan atap, estimasi biaya On-Grid vs Hybrid, atau tips hemat listrik
+                langsung lewat asisten konsultasi interaktif.
+              </p>
+              <button
+                type="button"
+                onClick={onOpenChat}
+                className="mt-4 inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold text-[#0F1916] bg-white border border-[#CFDAD4] rounded-lg hover:border-[#0F6B4A] hover:text-[#0F6B4A] transition-colors whitespace-nowrap"
+              >
+                <MessageSquare className="w-4 h-4" aria-hidden="true" />
+                Buka Chatbot Konsultasi
+              </button>
             </div>
           </div>
 
